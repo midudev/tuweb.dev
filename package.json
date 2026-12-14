@@ -16,7 +16,7 @@
 	"dependencies": {
 		"@iconify-json/tabler": "1.2.38",
 		"@tailwindcss/vite": "4.3.3",
-		"astro": "7.2.10",
+		"astro": "7.5.1",
 		"tailwindcss": "4.3.3"
 	},
 	"devDependencies": {
