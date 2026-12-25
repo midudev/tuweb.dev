@@ -76,8 +76,8 @@ pnpm install
 # La copia de la base, sin sesiones y en modo DELETE (no WAL):
 cp /ruta/a/la/copia.db data/tuweb.db
 pnpm build                                       # genera dist/
-pnpm preview                                     # sirve dist/ con wrangler en local
-pnpm deploy                                      # build + wrangler deploy
+pnpm preview                                     # sirve dist/ en local (astro preview)
+pnpm deploy                                      # build + cf deploy dist
 ```
 
 Requiere Node >= 24 por `node:sqlite`, que solo se usa al compilar.

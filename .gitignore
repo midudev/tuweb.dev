@@ -34,3 +34,8 @@ pnpm-debug.log*
 
 # guía de despliegue local
 GUIDE.md
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

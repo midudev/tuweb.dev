@@ -9,8 +9,8 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
-		"preview": "wrangler dev",
-		"deploy": "pnpm build && wrangler deploy",
+		"preview": "astro preview",
+		"deploy": "pnpm build && cf deploy dist",
 		"astro": "astro"
 	},
 	"dependencies": {
@@ -20,6 +20,7 @@
 		"tailwindcss": "4.3.3"
 	},
 	"devDependencies": {
+		"cf": "1.2.0",
 		"wrangler": "4.150.0"
 	}
 }
