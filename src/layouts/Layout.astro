@@ -7,12 +7,15 @@ import '../styles/global.css';
 interface Props {
 	title?: string;
 	description?: string;
+	noindex?: boolean;
 }
 
 const {
+	noindex = false,
 	title = 'tuweb.dev — esta web es tuya',
 	description = 'Una web que se itera en público. Entra con GitHub, propone el siguiente cambio y un proceso automático elige la mejor idea.',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -50,6 +53,18 @@ const {
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
+		{noindex ? (
+			<meta name="robots" content="noindex" />
+		) : (
+			<>
+				<link rel="canonical" href={canonical} />
+				<meta property="og:url" content={canonical} />
+				<meta property="og:type" content="website" />
+				<meta property="og:title" content={title} />
+				<meta property="og:description" content={description} />
+				<meta property="og:locale" content="es_ES" />
+			</>
+		)}
 
 		<!--
 			Lo que se haya afinado en la caja de herramientas —modo, color y fondo— se
